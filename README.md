@@ -6,6 +6,8 @@ This is the website of VoxFlow AI Solutions, an AI automation agency based in La
 
 Website: [voxflow.agency](https://voxflow.agency)
 
+![VoxFlow website landing page](docs/screenshots/landing.jpg)
+
 ## What you will find on the website
 
 - **A demo you can try.** A sample WhatsApp conversation, in English or Roman Urdu, where you play the customer and book an appointment with the agent.
