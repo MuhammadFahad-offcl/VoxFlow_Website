@@ -10,19 +10,19 @@ Website: [voxflow.agency](https://voxflow.agency)
 
 ## What is on the website
 
-- **The main offer.** Reply, book and hand off: how an agent handles an enquiry from first message to your team.
-- **Systems we have built.** A WhatsApp booking assistant for a private clinic in Lahore, a cold-email system and a website contact-form agent.
-- **Other work.** Connecting tools, documents, reports, outreach, custom agents and repairs.
+- **Examples.** A voice demo and written sample conversations, labeled as samples.
+- **The main offer.** Reply, book and hand off: how an assistant handles a customer from first call to your team.
+- **A real result.** A WhatsApp booking assistant for a private clinic.
 - **Process, pricing and questions.** How a project runs, what it costs and what buyers ask first.
-- **A free audit.** A 20-minute call, a recommendation and a written quote if you want one.
+- **A free call.** A form to request a 20-minute call.
 
-VoxFlow is available to teams in Pakistan, Gulf, UK, EU and North America.
+VoxFlow is available to teams in North America, the UK, the EU, the Gulf and Pakistan.
 
 ## Files
 
 - `index.html` and `404.html` use `assets/css/site.css` and `assets/js/site.js`.
 - `privacy.html` uses `assets/css/styles.css` and `assets/js/main.js`.
-- `api/lead.js` receives callback requests. No page shows the callback form at the moment.
+- `api/lead.js` receives the call request form and forwards it to the webhook in `LEAD_WEBHOOK_URL`.
 - The security policy in `vercel.json` blocks inline styles, inline scripts and outside fonts, so keep these in their own files.
 - Raise the `?v=` number in the page head when a CSS or JS file changes.
 - A push to `main` deploys the website through Vercel.
