@@ -20,7 +20,8 @@ VoxFlow is available to teams in North America, the UK, the EU, the Gulf and Pak
 
 ## Files
 
-- `index.html` and `404.html` use `assets/css/site.css` and `assets/js/site.js`.
+- `ai-*.html` and `whatsapp-booking-assistant.html` are the landing pages for search. Add new pages to `sitemap.xml` and the footers.
+- `index.html`, `404.html` and the landing pages use `assets/css/site.css` and `assets/js/site.js`.
 - `privacy.html` uses `assets/css/styles.css` and `assets/js/main.js`.
 - `api/lead.js` receives the call request form and forwards it to the webhook in `LEAD_WEBHOOK_URL`.
 - The security policy in `vercel.json` blocks inline styles, inline scripts and outside fonts, so keep these in their own files.

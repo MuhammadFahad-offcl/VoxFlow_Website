@@ -4,6 +4,12 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.voxflow.agency" }],
+      "destination": "https://voxflow.agency/$1",
+      "permanent": true
+    },
+    {
       "source": "/404",
       "destination": "/",
       "permanent": false
