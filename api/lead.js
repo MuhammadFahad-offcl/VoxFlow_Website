@@ -22,7 +22,7 @@ const RATE_MAX_ADDRESSES = 1000;
 const EMAIL_PATTERN = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9]$/i;
 
 /* Best-effort limiter, per address and in total. It lives in one function instance's memory, so it slows
-   a burst but is not a hard guarantee across instances. A Vercel Firewall rate limit rule covers that. */
+   a burst but is not a hard guarantee across instances. Pair it with a Vercel Firewall rate limit rule. */
 const recentRequests = new Map();
 let recentTotal = [];
 
