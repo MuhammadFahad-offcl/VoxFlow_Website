@@ -1,7 +1,7 @@
 /*
- * Callback requests from the audit form.
+ * Call requests from the form on the home page.
  *
- * GET  /api/lead  -> { enabled: boolean }  The site shows the callback form only when this is true.
+ * GET  /api/lead  -> { enabled: boolean }  True once LEAD_WEBHOOK_URL is set.
  * POST /api/lead  -> validates the request and forwards it to the webhook in LEAD_WEBHOOK_URL.
  *
  * Environment variables (Vercel > Project > Settings > Environment Variables):
@@ -106,6 +106,7 @@ export async function POST(request) {
   }
 
   const name = clean(data.name, 80);
+  const email = clean(data.email, 120);
   const phone = clean(data.phone, 20);
   const business = clean(data.business, 60);
   const task = clean(data.task, 300);
@@ -114,7 +115,10 @@ export async function POST(request) {
   if (name.length < 2) {
     return json(422, { ok: false, error: 'invalid_name' });
   }
-  if (!/^[0-9+()\-\s]+$/.test(phone) || digits.length < 7 || digits.length > 15) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return json(422, { ok: false, error: 'invalid_email' });
+  }
+  if (phone !== '' && (!/^[0-9+().\-\s]+$/.test(phone) || digits.length < 7 || digits.length > 15)) {
     return json(422, { ok: false, error: 'invalid_phone' });
   }
 
@@ -133,10 +137,11 @@ export async function POST(request) {
       headers,
       body: JSON.stringify({
         name,
+        email,
         phone,
         business,
         task,
-        source: 'voxflow-website-callback',
+        source: 'voxflow-website-form',
         receivedAt: new Date().toISOString(),
       }),
       signal: AbortSignal.timeout(FORWARD_TIMEOUT_MS),
