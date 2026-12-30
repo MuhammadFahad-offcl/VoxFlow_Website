@@ -16,10 +16,15 @@ const FORWARD_TIMEOUT_MS = 8000;
 const MIN_FILL_TIME_MS = 2500;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX_REQUESTS = 5;
+const RATE_MAX_TOTAL = 30;
+const RATE_MAX_ADDRESSES = 1000;
+/* One plain address. No commas, semicolons, quotes or angle brackets, because it becomes the email's Reply-To. */
+const EMAIL_PATTERN = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9]$/i;
 
-/* Best-effort limiter. It lives in one function instance's memory, so it slows a burst
-   from one address but is not a hard guarantee across instances. */
+/* Best-effort limiter, per address and in total. It lives in one function instance's memory, so it slows
+   a burst but is not a hard guarantee across instances. A Vercel Firewall rate limit rule covers that. */
 const recentRequests = new Map();
+let recentTotal = [];
 
 function json(status, body) {
   return new Response(JSON.stringify(body), {
@@ -30,7 +35,8 @@ function json(status, body) {
 
 function clean(value, maxLength) {
   return String(value ?? '')
-    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    /* Control characters, and invisible or text-reversing ones used to disguise links. */
+    .replace(/[\u0000-\u001F\u007F-\u009F\u200B\u200E\u200F\u2028-\u202E\u2060-\u2069\uFEFF]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, maxLength);
@@ -41,25 +47,32 @@ function clientAddress(request) {
 }
 
 function isRateLimited(address, now) {
+  recentTotal = recentTotal.filter((time) => now - time <= RATE_WINDOW_MS);
   for (const [key, times] of recentRequests) {
     if (times.every((time) => now - time > RATE_WINDOW_MS)) {
       recentRequests.delete(key);
     }
   }
   const times = (recentRequests.get(address) || []).filter((time) => now - time <= RATE_WINDOW_MS);
-  if (times.length >= RATE_MAX_REQUESTS) {
-    recentRequests.set(address, times);
+  const isNewAddress = !recentRequests.has(address);
+  if (
+    times.length >= RATE_MAX_REQUESTS ||
+    recentTotal.length >= RATE_MAX_TOTAL ||
+    (isNewAddress && recentRequests.size >= RATE_MAX_ADDRESSES)
+  ) {
     return true;
   }
   times.push(now);
+  recentTotal.push(now);
   recentRequests.set(address, times);
   return false;
 }
 
 function isSameOrigin(request) {
+  /* Browsers always send Origin with a POST, so a request without one is a script. */
   const origin = request.headers.get('origin');
   if (!origin) {
-    return true;
+    return false;
   }
   try {
     return new URL(origin).host === request.headers.get('host');
@@ -80,10 +93,13 @@ export async function POST(request) {
   if (!isSameOrigin(request)) {
     return json(403, { ok: false, error: 'forbidden' });
   }
-  if (!(request.headers.get('content-type') || '').toLowerCase().includes('application/json')) {
+  if ((request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase() !== 'application/json') {
     return json(415, { ok: false, error: 'unsupported_media_type' });
   }
 
+  if (Number(request.headers.get('content-length')) > MAX_BODY_BYTES) {
+    return json(413, { ok: false, error: 'too_large' });
+  }
   const raw = await request.text();
   if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
     return json(413, { ok: false, error: 'too_large' });
@@ -115,7 +131,7 @@ export async function POST(request) {
   if (name.length < 2) {
     return json(422, { ok: false, error: 'invalid_name' });
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+  if (!EMAIL_PATTERN.test(email)) {
     return json(422, { ok: false, error: 'invalid_email' });
   }
   if (phone !== '' && (!/^[0-9+().\-\s]+$/.test(phone) || digits.length < 7 || digits.length > 15)) {
@@ -144,6 +160,7 @@ export async function POST(request) {
         source: 'voxflow-website-form',
         receivedAt: new Date().toISOString(),
       }),
+      redirect: 'error',
       signal: AbortSignal.timeout(FORWARD_TIMEOUT_MS),
     });
     if (!forwarded.ok) {
