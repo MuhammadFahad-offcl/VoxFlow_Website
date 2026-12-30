@@ -195,27 +195,28 @@
           <div>
             <h2>Hear and see it work</h2>
             <p class="sub">These are samples we wrote to show how an assistant handles a customer. They are not real customers.</p>
-            <!-- VOICE DEMO: when the recording is ready, save it as assets/audio/voice-demo.mp3 and replace the div below with:
-                 <figure class="demo"><figcaption><b>Sample call: AC company</b></figcaption><audio controls preload="none" src="/assets/audio/voice-demo.mp3"></audio></figure> -->
-            <div class="demo" data-placeholder="voice-demo">
-              <b>Voice demo goes here</b>
-              <p>The sample call recording is being made.</p>
-            </div>
+            <figure class="demo">
+              <figcaption>
+                <b>Listen: an AC company gets a call</b>
+                <p>Sample call, 1 min 22 s. Harlow Creek Cooling and the caller are invented, and both voices are AI.</p>
+              </figcaption>
+              <audio controls preload="none" src="/assets/audio/voice-demo.mp3" aria-label="Sample call to an AC company"></audio>
+            </figure>
           </div>
           <div class="acc">
-            <div class="item open">
+            <div class="item">
               <h3>
-                <button type="button" id="ex-b1" aria-expanded="true" aria-controls="ex-p1">
-                  <span>AC company: no cooling at 9 p.m.</span><i class="pm" aria-hidden="true"></i>
+                <button type="button" id="ex-b1" aria-expanded="false" aria-controls="ex-p1">
+                  <span>AC company: read the sample call</span><i class="pm" aria-hidden="true"></i>
                 </button>
               </h3>
               <div class="body" id="ex-p1" role="region" aria-labelledby="ex-b1">
-                <div><p class="scene">A homeowner calls after hours.</p><ul class="talk"><li class="ai"><b>Assistant</b> Thanks for calling. I’m the company’s AI assistant, and this call may be recorded. How can I help?</li><li class="cu"><b>Caller</b> My AC is running, but it’s blowing warm air.</li><li class="ai"><b>Assistant</b> Sorry to hear that. I can book a technician. What’s the address, and is anyone in the home at risk from the heat?</li><li class="cu"><b>Caller</b> 418 Oak Street. No, we’re okay for tonight.</li><li class="ai"><b>Assistant</b> I have tomorrow at 8 a.m. or 1 p.m. Which works better?</li><li class="cu"><b>Caller</b> 8 a.m., please.</li></ul><p class="done"><b>What your team sees:</b> a job for 8 a.m. with the address, the problem and the caller’s number.</p></div>
+                <div><ul class="talk"><li class="ai"><b>Ava (AI assistant)</b> Thanks for calling Harlow Creek Cooling. This is Ava, the company’s AI virtual assistant. Just so you know, this call may be recorded. How can I help?</li><li class="cu"><b>Mike</b> Hey, yeah. My AC’s running, but it’s just blowing warm air. It’s like eighty-eight degrees in here.</li><li class="ai"><b>Ava (AI assistant)</b> Oh no, that sounds miserable. Let’s get someone out to you. Is anyone at home sensitive to the heat, like a baby or an older family member?</li><li class="cu"><b>Mike</b> Uh, yeah, my mom’s staying with us. She’s seventy-nine.</li><li class="ai"><b>Ava (AI assistant)</b> Okay, I’ll mark this as a priority. If she starts feeling dizzy or unwell, please call 911 right away. Can I get your name and the address?</li><li class="cu"><b>Mike</b> It’s Mike Dalton. 418 Sample Street, in Austin.</li><li class="ai"><b>Ava (AI assistant)</b> Thanks, Mike. I have a technician open today between two and four, or tomorrow at eight in the morning. Which works better?</li><li class="cu"><b>Mike</b> Today, for sure. Um, how much is this gonna cost me?</li><li class="ai"><b>Ava (AI assistant)</b> Good question. I can’t quote a repair before someone sees the unit, but the technician will give you a price before any work starts. Is the number you’re calling from the best one to reach you?</li><li class="cu"><b>Mike</b> Yep, this one’s good.</li><li class="ai"><b>Ava (AI assistant)</b> Perfect. You’re booked for today, between two and four. I’ll text you the details now, and the team will have your notes before they arrive.</li><li class="cu"><b>Mike</b> Oh, that was easy. Thank you.</li><li class="ai"><b>Ava (AI assistant)</b> You’re welcome, Mike. Stay cool, and we’ll see you soon.</li></ul></div>
               </div>
             </div>
-            <div class="item">
+            <div class="item open">
               <h3>
-                <button type="button" id="ex-b2" aria-expanded="false" aria-controls="ex-p2">
+                <button type="button" id="ex-b2" aria-expanded="true" aria-controls="ex-p2">
                   <span>Plumber: leaking water heater</span><i class="pm" aria-hidden="true"></i>
                 </button>
               </h3>
