@@ -12,7 +12,7 @@ Website: [voxflow.agency](https://voxflow.agency)
 
 - **Examples.** A voice demo and written sample conversations, labeled as samples.
 - **The main offer.** Reply, book and hand off: how an assistant handles a customer from first call to your team.
-- **A real result.** A WhatsApp booking assistant for a private clinic in Lahore.
+- **A real result.** A WhatsApp booking assistant for a private clinic.
 - **Process, pricing and questions.** How a project runs, what it costs and what buyers ask first.
 - **A free call.** A form to request a 20-minute call.
 
